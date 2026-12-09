@@ -1,3 +1,8 @@
+
+#PROJETO DE BRYAN MURAOKA MONTEIRO#
+#----------CRIAÇÃO DO HELPDESK----------"
+
+
 chamados = []
 
 chamado = {
@@ -15,7 +20,7 @@ chamado = {
         "solicitante": "Bryan",
         "problema": "Teclado Falhando",
         "prioridade": "Média",
-        "status": "Pendente"
+        "status": "Aberto"
 }
 
 chamados.append(chamado)
@@ -25,17 +30,89 @@ chamado = {
         "solicitante": "Yasmin Rafaeli",
         "problema": "Mouse não liga",
         "prioridade": "Média",
-        "status": "Aberto"
+        "status": "Pendente"
 }
 
 chamados.append(chamado)
 
-for chamado in chamados:
+#--------------------------------------BASE DOS TICKETS----------------------------------------------#
 
-    if chamado["status"] == "Aberto":
-        print("=-=-=-=-=-=-=-=-=-=-=-=--")
-        print(chamado["id"])
-        print(chamado["solicitante"])
-        print(chamado["problema"])
-        print(chamado["status"])
-        print("=-=-=-=-=-=-=-=-=-=-=-=--")
+#id_busca = int(input("Digite o ID do chamado: "))
+
+#encontrado = False
+
+#for chamado in chamados:
+    #if chamado["id"] == id_busca:
+        #chamado["status"] = "Resolvido"
+        #encontrado = True
+
+#if encontrado == False:
+    #print("Chamado não encontrado!")
+    #exit()
+
+#for chamado in chamados:
+    #if chamado["status"] == "Pendente":
+        #print("ID:", chamado["id"])
+        #print("Solicitante:", chamado["solicitante"])
+        #print("Problema:", chamado["problema"])
+        #print("Status:", chamado["status"])
+        #print("--------------------")
+
+
+
+#----------CRIAÇÃO MENU HELPDESK----------#
+
+while True:
+
+    print("========== HELPDESK ==========")
+    print("1 - Listar todos os chamados")
+    print("2 - Listar chamados pendentes")
+    print("3 - Resolver chamado")
+    print("4 - Cadastrar novo chamado")
+    print("5 - Sair")
+    print("==============================")
+
+    opcao = input("Selecione uma opção: ")
+
+    if opcao == "1":
+        for chamado in chamados:
+            print("ID:", chamado["id"])
+            print("Solicitante:", chamado["solicitante"])
+            print("Problema:", chamado["problema"])
+            print("Prioridade:", chamado["prioridade"])
+            print("Status:", chamado["status"])
+            print("--------------------")
+
+    elif opcao == "2":
+        for chamado in chamados:
+            if chamado["status"] == "Pendente":
+                print("ID:", chamado["id"])
+                print("Solicitante:", chamado["solicitante"])
+                print("Problema:", chamado["problema"])
+                print("Status:", chamado["status"])
+                print("--------------------")
+
+    elif opcao == "3":
+        id_busca = int(input("Digite o ID do chamado: "))
+        encontrado = False
+
+        for chamado in chamados:
+            if chamado["id"] == id_busca:
+                chamado["status"] = "Resolvido"
+                encontrado = True
+
+        if encontrado:
+            print("Chamado resolvido com sucesso!")
+        else:
+            print("Chamado não encontrado!")
+
+    elif opcao == "4":
+        solicitante = input("Digite o nome do solicitante: ")
+        problema =input("Qual é o problema do usuário?")
+
+    elif opcao == "5":
+        print("Saindo!")
+        break
+
+    else:
+        print("Opção inválida!")
