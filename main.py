@@ -62,6 +62,18 @@ chamados.append(chamado)
 
 #----------CRIAÇÃO MENU HELPDESK----------#
 
+#Categorias de prioridade
+
+categorias = {
+    "1": {"problema": "Internet indisponível", "prioridade": "Alta"},
+    "2": {"problema": "Computador não liga", "prioridade": "Alta"},
+    "3": {"problema": "Teclado falhando", "prioridade": "Média"},
+    "4": {"problema": "Mouse não funciona", "prioridade": "Baixa"}
+
+}
+
+#Menu de opções
+
 while True:
 
     print("========== HELPDESK ==========")
@@ -73,6 +85,8 @@ while True:
     print("==============================")
 
     opcao = input("Selecione uma opção: ")
+
+#Seleção de opções
 
     if opcao == "1":
         for chamado in chamados:
@@ -108,7 +122,26 @@ while True:
 
     elif opcao == "4":
         solicitante = input("Digite o nome do solicitante: ")
-        problema =input("Qual é o problema do usuário?")
+        print("===== CATEGORIAS DE PROBLEMAS =====")
+
+        for codigo, categoria in categorias.items():
+            print(codigo, "-", categoria["problema"])
+        codigo_categoria = input("Selecione a categoria: ")
+        categoria_escolhida = categorias[codigo_categoria]
+        problema = categoria_escolhida["problema"]
+        prioridade = categoria_escolhida["prioridade"]
+        id_chamado = len(chamados) + 1
+
+        novo_chamado = {
+            "id": id_chamado,
+            "solicitante": solicitante,
+            "problema": problema,
+            "prioridade": prioridade,
+            "status": "Aberto"
+        }
+        chamados.append(novo_chamado)
+        print("Chamado cadastrado com sucesso!")
+        print("ID do chamado:", id_chamado)
 
     elif opcao == "5":
         print("Saindo!")
