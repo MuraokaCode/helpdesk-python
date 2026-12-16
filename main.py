@@ -112,36 +112,46 @@ while True:
 
         for chamado in chamados:
             if chamado["id"] == id_busca:
-                chamado["status"] = "Resolvido"
                 encontrado = True
 
-        if encontrado:
-            print("Chamado resolvido com sucesso!")
-        else:
+                if chamado["status"] == "Resolvido":
+                    print("Este chamado já foi resolvido!")
+                else:
+                    chamado["status"] = "Resolvido"
+                    print("Chamado resolvido com sucesso!")
+
+        if encontrado == False:
             print("Chamado não encontrado!")
 
     elif opcao == "4":
-        solicitante = input("Digite o nome do solicitante: ")
-        print("===== CATEGORIAS DE PROBLEMAS =====")
+        solicitante = input("Digite o nome do solicitante: ").strip()
+        if solicitante == "":
+            print("O nome do solicitante é obrigatório!")
+        else:
+            print("Nome válido!")
+            print("===== CATEGORIAS DE PROBLEMAS =====")
 
-        for codigo, categoria in categorias.items():
-            print(codigo, "-", categoria["problema"])
-        codigo_categoria = input("Selecione a categoria: ")
-        categoria_escolhida = categorias[codigo_categoria]
-        problema = categoria_escolhida["problema"]
-        prioridade = categoria_escolhida["prioridade"]
-        id_chamado = len(chamados) + 1
+            for codigo, categoria in categorias.items():
+                print(codigo, "-", categoria["problema"])
+            codigo_categoria = input("Selecione a categoria: ")
+            if codigo_categoria not in categorias:
+                print("Categoria inválida!")
+            else:
+                categoria_escolhida = categorias[codigo_categoria]
+                problema = categoria_escolhida["problema"]
+                prioridade = categoria_escolhida["prioridade"]
+                id_chamado = len(chamados) + 1
 
-        novo_chamado = {
-            "id": id_chamado,
-            "solicitante": solicitante,
-            "problema": problema,
-            "prioridade": prioridade,
-            "status": "Aberto"
-        }
-        chamados.append(novo_chamado)
-        print("Chamado cadastrado com sucesso!")
-        print("ID do chamado:", id_chamado)
+                novo_chamado = {
+                    "id": id_chamado,
+                    "solicitante": solicitante,
+                    "problema": problema,
+                    "prioridade": prioridade,
+                    "status": "Aberto"
+                }
+                chamados.append(novo_chamado)
+                print("Chamado cadastrado com sucesso!")
+                print("ID do chamado:", id_chamado)
 
     elif opcao == "5":
         print("Saindo!")
