@@ -81,7 +81,8 @@ while True:
     print("2 - Listar chamados pendentes")
     print("3 - Resolver chamado")
     print("4 - Cadastrar novo chamado")
-    print("5 - Sair")
+    print("5 - Fechar chamado")
+    print("6 - Sair")
     print("==============================")
 
     opcao = input("Selecione uma opção: ")
@@ -114,7 +115,9 @@ while True:
             if chamado["id"] == id_busca:
                 encontrado = True
 
-                if chamado["status"] == "Resolvido":
+                if chamado["status"] == "Fechado":
+                    print("Não é possível resolver um chamado fechado!")
+                elif chamado["status"] == "Resolvido":
                     print("Este chamado já foi resolvido!")
                 else:
                     chamado["status"] = "Resolvido"
@@ -154,6 +157,25 @@ while True:
                 print("ID do chamado:", id_chamado)
 
     elif opcao == "5":
+        id_busca = int(input("Digite o ID do chamado que deseja fechar: "))
+        encontrado = False
+
+        for chamado in chamados:
+            if chamado["id"] == id_busca:
+                encontrado = True
+
+                if chamado["status"] == "Fechado":
+                    print("Este chamado já está fechado!")
+                elif chamado["status"] != "Resolvido":
+                    print("Só é possível fechar chamados resolvidos!")
+                else:
+                    chamado["status"] = "Fechado"
+                    print("Chamado fechado com sucesso!")
+
+        if encontrado == False:
+            print("Chamado não encontrado!")
+
+    elif opcao == "6":
         print("Saindo!")
         break
 
