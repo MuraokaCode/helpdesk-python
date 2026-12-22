@@ -82,7 +82,8 @@ while True:
     print("3 - Resolver chamado")
     print("4 - Cadastrar novo chamado")
     print("5 - Fechar chamado")
-    print("6 - Sair")
+    print("6 - Consultar chamados por status")
+    print("7 - Sair")
     print("==============================")
 
     opcao = input("Selecione uma opção: ")
@@ -176,6 +177,42 @@ while True:
             print("Chamado não encontrado!")
 
     elif opcao == "6":
+        print("===== CONSULTAR POR STATUS =====")
+        print("1 - Aberto")
+        print("2 - Pendente")
+        print("3 - Resolvido")
+        print("4 - Fechado")
+
+        status_busca = input("Selecione o status: ")
+
+        if status_busca == "1":
+            status_busca = "Aberto"
+        elif status_busca == "2":
+            status_busca = "Pendente"
+        elif status_busca == "3":
+            status_busca = "Resolvido"
+        elif status_busca == "4":
+            status_busca = "Fechado"
+        else:
+            print("Opção inválida!")
+            continue
+
+        encontrado = False
+
+        for chamado in chamados:
+            if chamado["status"] == status_busca:
+                encontrado = True
+                print("ID:", chamado["id"])
+                print("Solicitante:", chamado["solicitante"])
+                print("Problema:", chamado["problema"])
+                print("Prioridade:", chamado["prioridade"])
+                print("Status:", chamado["status"])
+                print("--------------------")
+
+        if encontrado == False:
+            print("Nenhum chamado encontrado com esse status!")
+
+    elif opcao == "7":
         print("Saindo!")
         break
 
