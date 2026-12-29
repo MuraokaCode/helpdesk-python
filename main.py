@@ -93,7 +93,13 @@ def listar_pendentes():
             print("--------------------")
 
 def resolver_chamado():
-    id_busca = int(input("Digite o ID do chamado: "))
+    try:
+        id_busca = int(input("Digite o ID do chamado: "))
+
+    except ValueError:
+        print("Você precisa digitar um número válido!")
+        return
+
     encontrado = False
 
     for chamado in chamados:
@@ -142,7 +148,13 @@ def cadastrar_chamado():
             print("ID do chamado:", id_chamado)
 
 def fechar_chamado():
-    id_busca = int(input("Digite o ID do chamado que deseja fechar: "))
+    try:
+        id_busca = int(input("Digite o ID do chamado que deseja fechar: "))
+
+    except ValueError:
+        print("Você precisa digitar um número válido!")
+        return
+
     encontrado = False
 
     for chamado in chamados:
