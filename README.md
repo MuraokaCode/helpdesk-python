@@ -13,10 +13,13 @@ Criar uma aplicação que permita registrar, consultar e gerenciar chamados de s
 - Alteração de status dos chamados.
 - Identificação dos chamados por ID.
 - Cadastro de novos chamados.
+- Definição automática de prioridade conforme a categoria do problema.
+- Armazenamento de dados utilizando SQLite.
 
 ## Tecnologias utilizadas
 
 - Python
+- SQLite
 - Git
 - GitHub
 
