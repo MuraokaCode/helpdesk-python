@@ -3,6 +3,12 @@
 #----------CRIAÇÃO DO HELPDESK----------"
 
 
+#Adicionando Banco de Dados
+
+from banco import inicializar_banco, inserir_chamado, buscar_chamados
+
+inicializar_banco()
+
 chamados = []
 
 chamado = {
@@ -75,12 +81,14 @@ categorias = {
 #Menu de opções
 
 def listar_chamados():
+    chamados = buscar_chamados()
+
     for chamado in chamados:
-        print("ID:", chamado["id"])
-        print("Solicitante:", chamado["solicitante"])
-        print("Problema:", chamado["problema"])
-        print("Prioridade:", chamado["prioridade"])
-        print("Status:", chamado["status"])
+        print("ID:", chamado[0])
+        print("Solicitante:", chamado[1])
+        print("Problema:", chamado[2])
+        print("Prioridade:", chamado[3])
+        print("Status:", chamado[4])
         print("--------------------")
 
 def listar_pendentes():
@@ -134,7 +142,7 @@ def cadastrar_chamado():
             categoria_escolhida = categorias[codigo_categoria]
             problema = categoria_escolhida["problema"]
             prioridade = categoria_escolhida["prioridade"]
-            id_chamado = len(chamados) + 1
+            id_chamado = inserir_chamado(solicitante, problema, prioridade, "Aberto")
 
             novo_chamado = {
                 "id": id_chamado,
@@ -144,6 +152,7 @@ def cadastrar_chamado():
                 "status": "Aberto"
             }
             chamados.append(novo_chamado)
+
             print("Chamado cadastrado com sucesso!")
             print("ID do chamado:", id_chamado)
 
